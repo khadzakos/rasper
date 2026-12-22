@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local thesis materials, datasets, and experiment output
+/materials/
+/data/
+/artifacts/
+/tmp/

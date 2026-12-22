@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>распер. — распределённое обучение</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/cloud.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-current="page">распер.</a>
+    <nav class="site-nav" aria-label="Разделы"><a href="/samples">Примеры</a><a href="/journal">Журнал</a></nav>
+  </header>
+  <main class="project-page project-home">
+    <section class="project-hero" aria-labelledby="project-title">
+      <canvas class="project-cloud" aria-hidden="true"></canvas>
+      <div class="project-intro">
+        <h1 id="project-title">Распределённое<br> обучение моделей</h1>
+        <p class="project-lead">«распер.» — исследовательский фреймворк для конвейерного обучения нейронных сетей на неоднородных вычислительных ресурсах.</p>
+        <div class="project-actions">
+          <a class="page-action" href="/samples">Открыть примеры <span aria-hidden="true">↗</span></a>
+          <a class="page-action repository-action" href="https://github.com/khadzakos/rasper">Репозиторий на GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="project-status">
+      <h2>Что можно запустить сейчас</h2>
+      <p>Две стадии обучают модель на CIFAR-10 в локальных процессах. В интерфейсе видно, как стадии обмениваются тензорами, сколько батчей обработали и что записали в журнал.</p>
+      <p>Следующий этап проекта — адаптивное перераспределение вычислений при изменении нагрузки и состояния сети.</p>
+    </section>
+  </main>
+  <footer class="project-footer">Автор: Николай Хадзакос</footer>
+</body>
+</html>

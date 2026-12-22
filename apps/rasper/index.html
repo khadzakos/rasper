@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Граф исполнения · распер.</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/metrics.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-sample="__SAMPLE__" data-view="__VIEW__">
+  <header class="masthead">
+    <a class="wordmark" href="/">распер.</a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="/samples">Примеры</a><a href="/journal">Журнал</a>
+      <span class="run-state" id="run-state" role="status">Готов к запуску</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <a class="breadcrumb" href="/samples">← Все примеры</a>
+        <h1 id="title">Граф исполнения</h1>
+        <p id="experiment-title"></p>
+      </div>
+      <form class="run-controls" id="run-controls">
+        <label class="mode-field">
+          Режим
+          <select id="run-mode" name="mode">
+            <option value="full" selected>Полное обучение</option>
+            <option value="quick">Быстрый прогон</option>
+          </select>
+        </label>
+        <div class="run-launch">
+          <label class="epoch-field">
+            Эпохи
+            <input id="epochs" name="epochs" type="number" min="1" max="100" step="1" value="1" required>
+          </label>
+          <button class="launch" id="launch" type="submit">Запустить <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="checkpoint-controls">
+          <a class="checkpoint-action" id="save-checkpoint" download hidden>Сохранить веса</a>
+          <button class="checkpoint-action" id="choose-checkpoint" type="button">Загрузить для дообучения</button>
+          <input id="checkpoint-file" type="file" accept=".pt" hidden>
+          <div class="checkpoint-selection" id="checkpoint-selection" hidden>
+            <span id="checkpoint-name"></span>
+            <button type="button" id="clear-checkpoint" aria-label="Убрать выбранный файл">×</button>
+          </div>
+        </div>
+      </form>
+    </section>
+    <p id="request-error" class="request-error" role="alert" hidden></p>
+
+    <div id="workspace" class="workspace">
+      <section class="execution" aria-label="Стадии конвейера">
+        <div class="execution-heading">
+          <h2>Конвейер</h2>
+          <div class="graph-toolbar">
+            <span id="batch-plan"></span>
+            <div class="zoom-controls" role="group" aria-label="Масштаб графа">
+              <button id="zoom-out" type="button" aria-label="Уменьшить масштаб" title="Уменьшить масштаб">−</button>
+              <button id="zoom-reset" type="button" aria-label="Сбросить масштаб" title="Сбросить масштаб">100%</button>
+              <button id="zoom-in" type="button" aria-label="Увеличить масштаб" title="Увеличить масштаб">+</button>
+            </div>
+            <a id="open-graph" href="/samples/__SAMPLE__/graph" target="rasper-graph-__SAMPLE__">Во весь экран</a>
+            <div class="graph-actions" id="graph-actions" hidden>
+              <a id="exit-graph" href="/samples/__SAMPLE__">Выйти из режима графа</a>
+            </div>
+            <span class="run-state" id="graph-run-state" role="status">Ожидает запуска</span>
+          </div>
+        </div>
+        <div class="graph-viewport" tabindex="0" role="region" aria-label="Область графа">
+          <div class="graph-canvas">
+            <div class="graph"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="training-metrics" aria-labelledby="metrics-title">
+        <div class="metrics-heading">
+          <h2 id="metrics-title">Метрики обучения</h2>
+          <div class="metric-legend"><span>Обучение</span><span>Тест после каждой эпохи</span></div>
+        </div>
+        <div class="metric-charts">
+          <figure>
+            <figcaption>Потери (loss)</figcaption>
+            <canvas id="loss-chart" aria-label="Потери по батчам обучения" role="img"></canvas>
+            <p id="loss-latest"></p>
+          </figure>
+          <figure>
+            <figcaption>Точность (accuracy)</figcaption>
+            <canvas id="accuracy-chart" aria-label="Точность по батчам обучения" role="img"></canvas>
+            <p id="accuracy-latest"></p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="details" id="stage-detail" aria-labelledby="log-title">
+        <div class="details-heading">
+          <div>
+            <h2 id="log-title">Логи стадии 1</h2>
+            <p id="stage-message">Ожидает запуска</p>
+          </div>
+          <span id="batch-count"></span>
+        </div>
+        <pre id="stage-log" tabindex="0">Здесь появятся логи после запуска.</pre>
+      </section>
+    </div>
+    <section class="run-output" id="run-output" hidden>
+      <h2>Вывод прогона</h2>
+      <pre id="run-log" tabindex="0"></pre>
+    </section>
+  </main>
+  <template id="stage-template">
+    <button class="stage" type="button" aria-controls="stage-detail" aria-pressed="false">
+      <span class="stage-copy">
+        <span class="stage-id"><span></span><span></span></span>
+        <span class="stage-name"></span>
+        <span class="stage-description"></span>
+        <span class="stage-progress"><span class="stage-state"></span><strong></strong></span>
+      </span>
+    </button>
+  </template>
+  <template id="link-template">
+    <div class="edges" role="img">
+      <div class="edge forward" aria-hidden="true">
+        <span class="edge-line"></span><span class="edge-label"></span>
+      </div>
+      <div class="edge backward" aria-hidden="true">
+        <span class="edge-line"></span><span class="edge-label"></span>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
